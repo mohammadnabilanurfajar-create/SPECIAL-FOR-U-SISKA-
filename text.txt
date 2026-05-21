@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Romantic Story ❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }body {
+  background: radial-gradient(circle at top, #2b0a0a, #000000 70%);
+  color: white;
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: bgMove 12s ease-in-out infinite alternate;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.7);
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.35);
+}
+
+.content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  padding: 20px;
+  z-index: 10;
+  animation: fadeIn 3s ease;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  line-height: 1.5;
+  text-shadow: 0 0 15px rgba(255,255,255,0.5);
+}
+
+p {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin-top: 10px;
+  letter-spacing: 2px;
+}
+
+.heart {
+  color: #ff4d6d;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -45%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes bgMove {
+  from {
+    background-position: top;
+  }
+  to {
+    background-position: bottom;
+  }
+}
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.floating-hearts {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.floating-hearts span {
+  position: absolute;
+  display: block;
+  color: rgba(255,255,255,0.3);
+  animation: float 10s linear infinite;
+  bottom: -50px;
+  font-size: 20px;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-120vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.music-note {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  font-size: 14px;
+  opacity: 0.8;
+  z-index: 10;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="slide active" style="background-image: url('foto1.jpg');"></div>
+    <div class="slide" style="background-image: url('foto2.jpg');"></div>
+    <div class="slide" style="background-image: url('foto3.jpg');"></div>
+    <div class="slide" style="background-image: url('foto4.jpg');"></div>
+    <div class="slide" style="background-image: url('foto5.jpg');"></div><div class="overlay"></div>
+
+<div class="floating-hearts">
+  <span style="left:10%; animation-delay:0s;">❤</span>
+  <span style="left:25%; animation-delay:2s;">❤</span>
+  <span style="left:40%; animation-delay:4s;">❤</span>
+  <span style="left:55%; animation-delay:1s;">❤</span>
+  <span style="left:70%; animation-delay:3s;">❤</span>
+  <span style="left:85%; animation-delay:5s;">❤</span>
+</div>
+
+<div class="content">
+  <div style="font-size:14px; letter-spacing:4px; margin-bottom:20px; opacity:0.8;">A SPECIAL LITTLE STORY</div>
+  <h1>
+    “Di antara semua hal indah yang pernah mas lihat,<br>
+    kamu tetap menjadi perempuan favorit mas <span class="heart">❤️</span>”
+  </h1>
+  <p style="font-size:18px; margin-top:20px;">for someone special ✨</p>
+  <div style="margin-top:25px; font-size:14px; opacity:0.7; line-height:1.8;">
+    every moment with you feels like home.<br>
+    thank you for being part of my happiness.
+  </div>
+  <button onclick="document.querySelector('audio').play()" style="margin-top:30px; padding:12px 28px; border:none; border-radius:30px; background:white; color:black; font-weight:bold; cursor:pointer; box-shadow:0 0 20px rgba(255,255,255,0.4);">
+    ▶️ Play Music
+  </button>
+</div>
+
+<div class="music-note">
+  🎵 Now Playing — Astrid : Terpukau ✨
+</div>
+
+<audio autoplay loop>
+  <source src="terpukau.mp3" type="audio/mpeg">
+</audio>
+
+  </div>  <script>
+    const slides = document.querySelectorAll('.slide');
+    let current = 0;
+
+    setInterval(() => {
+      slides[current].classList.remove('active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('active');
+    }, 4000);
+  </script></body>
+</html>
